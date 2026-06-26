@@ -1,0 +1,56 @@
+# Brasileirão DW — data warehouse analítico do Campeonato Brasileiro (foco Grêmio)
+
+Projeto de engenharia de dados: ingestão → modelagem dimensional → testes → docs,
+todo o stack **gratuito e local (R$0)**, com o padrão da Modern Data Stack.
+
+> **Escopo honesto.** Este é um DW de **resultados, classificação e estatísticas
+> agregadas por jogo** (+ xG da Série A em fase posterior). Não existe fonte
+> gratuita de eventos jogada-a-jogada / escalações em escala para o Brasileirão —
+> a graça do projeto está na *engenharia do pipeline*, não na riqueza do dado.
+
+## Stack
+
+| Camada | Ferramenta |
+|---|---|
+| Ingestão | Python (`dlt` a partir do M1) |
+| Data warehouse | DuckDB (arquivo local, sem servidor) |
+| Transformação | dbt Core + `dbt-duckdb` |
+| Orquestração | Airflow (a partir do M3) |
+| Serve | Streamlit / Metabase (a partir do M2) |
+
+## Arquitetura (medallion)
+
+```
+fontes gratuitas → ingestão (Python) → DuckDB
+                                         ├── raw      (landing, texto puro)
+                                         ├── staging  (limpo, tipado, IDs conformados)
+                                         └── marts    (fato + dimensões)
+```
+
+## Como rodar (M0)
+
+Pré-requisitos: Python 3.9+. Rode **da raiz do projeto**:
+
+```bash
+make setup     # cria a venv e instala duckdb + dbt-duckdb
+make ingest    # baixa o dataset e carrega raw.partidas
+make build     # roda os modelos dbt + testes
+make query     # demo: jogos do Grêmio por temporada
+```
+
+## Fontes de dados
+
+| Fonte | Papel | Cobertura |
+|---|---|---|
+| [adaoduque/Brasileirao_Dataset](https://github.com/adaoduque/Brasileirao_Dataset) | **histórico (M0)** | Série A, 2003–2025, + stats agregadas |
+| [openfootball/south-america](https://github.com/openfootball/south-america) | histórico (M1) | Série A **e B**, 2018–2026 |
+| [football-data.org](https://www.football-data.org/) | temporada viva (M2) | Série A atual (`BSA`) |
+| API-Football, TheSportsDB | granularidade / fallback | escalações, eventos, metadados |
+
+## Roadmap
+
+- **M0 — Fundação** ✅ repo + DuckDB + dbt + ingestão da adaoduque + `stg_partidas` com testes.
+- **M1** — backfill (openfootball, Série A+B), modelo estrela (`dim_*`, `fato_partida`), seed de reconciliação de IDs.
+- **M2** — camada analítica (classificação por rodada, desempenho do Grêmio) + dashboard.
+- **M3** — Airflow agendando `ingest → build → test`, `dbt docs` no GitHub Pages, CI.
+- **M4** — opcional: xG via FBref **ou** visualização 3D (Three.js).

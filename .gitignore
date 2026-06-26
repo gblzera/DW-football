@@ -1,0 +1,19 @@
+# venv
+.venv/
+
+# dados brutos baixados (reproduzíveis pela ingestão)
+data/raw/
+
+# data warehouse local (gerado)
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+
+# dbt
+dbt/brasileirao/.user.yml
+dbt/brasileirao/target/
+dbt/brasileirao/dbt_packages/
+dbt/brasileirao/logs/
+**/__pycache__/
+
+# macOS
+.DS_Store

@@ -1,0 +1,10 @@
+# Perfil local DuckDB. O caminho é relativo à raiz do projeto — rode o dbt de lá
+# (o Makefile já faz isso). É o MESMO arquivo .duckdb que a ingestão escreve.
+brasileirao:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse/brasileirao.duckdb
+      schema: main
+      threads: 4

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Camada de aterrissagem (landing) — dados crus, como vieram da fonte."
+    tables:
+      - name: partidas
+        description: >
+          Partidas do Brasileirão Série A (2003+). Fonte: dataset
+          adaoduque/Brasileirao_Dataset. Carregado como texto puro; tipagem no staging.

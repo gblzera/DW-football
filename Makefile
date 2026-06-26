@@ -1,0 +1,26 @@
+# Rode sempre a partir da raiz do projeto (brasileirao-dw/).
+PY=.venv/bin/python
+DBT=.venv/bin/dbt
+DBT_ARGS=--project-dir dbt/brasileirao --profiles-dir dbt/brasileirao
+
+.PHONY: setup ingest build query all clean
+
+setup:          ## cria a venv e instala dependências
+	python3 -m venv .venv
+	$(PY) -m pip install --upgrade pip
+	$(PY) -m pip install -r requirements.txt
+
+ingest:         ## baixa o dataset e aterrissa em raw.partidas
+	$(PY) ingestion/ingest_adaoduque.py
+
+build:          ## roda os modelos dbt + testes
+	$(DBT) build $(DBT_ARGS)
+
+query:          ## consulta de exemplo: jogos do Grêmio por temporada
+	$(PY) ingestion/query_gremio.py
+
+all: ingest build query
+
+clean:          ## apaga o warehouse e os artefatos do dbt
+	rm -f warehouse/*.duckdb warehouse/*.duckdb.wal
+	rm -rf dbt/brasileirao/target dbt/brasileirao/logs

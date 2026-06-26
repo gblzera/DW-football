@@ -27,16 +27,39 @@ fontes gratuitas → ingestão (Python) → DuckDB
                                          └── marts    (fato + dimensões)
 ```
 
-## Como rodar (M0)
+## Como rodar
 
 Pré-requisitos: Python 3.9+. Rode **da raiz do projeto**:
 
 ```bash
 make setup     # cria a venv e instala duckdb + dbt-duckdb
-make ingest    # baixa o dataset e carrega raw.partidas
-make build     # roda os modelos dbt + testes
-make query     # demo: jogos do Grêmio por temporada
+make ingest    # baixa as fontes (adaoduque + openfootball) e carrega o schema raw
+make build     # seed + modelos dbt + testes
+make query     # demo: trajetória do Grêmio sobre o modelo estrela
 ```
+
+## Modelo dimensional (marts)
+
+Esquema estrela, grão = uma partida disputada:
+
+- `fato_partida` — partida (placar, resultado, fonte) + FKs para as dimensões
+- `dim_time` — um clube canônico por linha; variações de nome reconciliadas via
+  `seeds/seed_team_mapping.csv` (122 mapeamentos)
+- `dim_temporada` — uma edição (ano + divisão) por linha
+
+## Decisões e limitações conhecidas
+
+- **Temporada por edição, não por ano civil.** Jogos de jan/fev pertencem à
+  temporada anterior (a Série A 2020, atrasada pela COVID, terminou em fev/2021).
+- **Partição entre fontes (anti-join):** a adaoduque cobre a Série A até onde tiver
+  (hoje, 2024); o openfootball preenche o que falta na Série A (2025–2026) e toda a
+  Série B (2018–2025). Sem sobreposição nem buraco.
+- **Reconciliação de nomes:** as fontes nomeiam o mesmo clube de formas diferentes
+  (`Gremio` / `Grêmio FBPA` / `Grêmio Porto Alegre`). O seed resolve isso e evita
+  armadilhas — `Grêmio` ≠ `Grêmio Novorizontino` ≠ `Grêmio Barueri/Prudente`.
+- **Gaps documentados:** Série B antes de 2018 não tem fonte gratuita mantida
+  (ex.: o Grêmio de 2005 não está coberto). As temporadas 2003–2004 têm 46 jogos
+  (formato com mais clubes) — não é erro.
 
 ## Fontes de dados
 
@@ -50,7 +73,7 @@ make query     # demo: jogos do Grêmio por temporada
 ## Roadmap
 
 - **M0 — Fundação** ✅ repo + DuckDB + dbt + ingestão da adaoduque + `stg_partidas` com testes.
-- **M1** — backfill (openfootball, Série A+B), modelo estrela (`dim_*`, `fato_partida`), seed de reconciliação de IDs.
+- **M1 — Backfill + estrela** ✅ openfootball (Série A+B, 2018–2026), modelo estrela (`dim_time`, `dim_temporada`, `fato_partida`), seed de reconciliação de IDs, fix da temporada. 12.048 partidas, 66 clubes, 32 testes verdes.
 - **M2** — camada analítica (classificação por rodada, desempenho do Grêmio) + dashboard.
 - **M3** — Airflow agendando `ingest → build → test`, `dbt docs` no GitHub Pages, CI.
 - **M4** — opcional: xG via FBref **ou** visualização 3D (Three.js).

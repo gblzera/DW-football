@@ -1,0 +1,126 @@
+nome_raw,time_id,nome_canonico
+America-MG,america_mg,América-MG
+América MG,america_mg,América-MG
+América Mineiro,america_mg,América-MG
+America-RN,america_rn,América-RN
+Athletico-PR,athletico_pr,Athletico Paranaense
+Athletico Paranaense,athletico_pr,Athletico Paranaense
+CA Paranaense,athletico_pr,Athletico Paranaense
+Atletico-GO,atletico_go,Atlético Goianiense
+Atlético Goianiense,atletico_go,Atlético Goianiense
+AC Goianiense,atletico_go,Atlético Goianiense
+Atletico-MG,atletico_mg,Atlético Mineiro
+Atlético Mineiro,atletico_mg,Atlético Mineiro
+CA Mineiro,atletico_mg,Atlético Mineiro
+Athletic MG,athletic,Athletic
+Avai,avai,Avaí
+Avaí SC,avai,Avaí
+Bahia,bahia,Bahia
+Bahia BA,bahia,Bahia
+EC Bahia,bahia,Bahia
+Barueri,gremio_prudente,Grêmio Barueri/Prudente
+Gremio Prudente,gremio_prudente,Grêmio Barueri/Prudente
+Botafogo-RJ,botafogo_rj,Botafogo-RJ
+Botafogo RJ,botafogo_rj,Botafogo-RJ
+Botafogo FR,botafogo_rj,Botafogo-RJ
+Botafogo SP,botafogo_sp,Botafogo-SP
+Bragantino,bragantino,RB Bragantino
+RB Bragantino,bragantino,RB Bragantino
+Red Bull Bragantino,bragantino,RB Bragantino
+CA Bragantino,bragantino,RB Bragantino
+Brasiliense,brasiliense,Brasiliense
+CSA,csa,CSA
+CSA AL,csa,CSA
+Ceara,ceara,Ceará
+Ceará CE,ceara,Ceará
+Ceará SC,ceara,Ceará
+Chapecoense,chapecoense,Chapecoense
+Chapecoense AF,chapecoense,Chapecoense
+Corinthians,corinthians,Corinthians
+Corinthians SP,corinthians,Corinthians
+SC Corinthians Paulista,corinthians,Corinthians
+Coritiba,coritiba,Coritiba
+Coritiba FBC,coritiba,Coritiba
+Coritiba PR,coritiba,Coritiba
+Criciuma,criciuma,Criciúma
+Criciúma EC,criciuma,Criciúma
+Criciúma SC,criciuma,Criciúma
+Cruzeiro,cruzeiro,Cruzeiro
+Cruzeiro EC,cruzeiro,Cruzeiro
+Cuiaba,cuiaba,Cuiabá
+Cuiabá EC,cuiaba,Cuiabá
+Cuiabá MT,cuiaba,Cuiabá
+Figueirense,figueirense,Figueirense
+Figueirense SC,figueirense,Figueirense
+Flamengo,flamengo,Flamengo
+Flamengo RJ,flamengo,Flamengo
+CR Flamengo,flamengo,Flamengo
+Fluminense,fluminense,Fluminense
+Fluminense FC,fluminense,Fluminense
+Fluminense RJ,fluminense,Fluminense
+Fortaleza,fortaleza,Fortaleza
+Fortaleza CE,fortaleza,Fortaleza
+Fortaleza EC,fortaleza,Fortaleza
+Goias,goias,Goiás
+Goiás EC,goias,Goiás
+Goiás GO,goias,Goiás
+Gremio,gremio,Grêmio
+Grêmio FBPA,gremio,Grêmio
+Grêmio Porto Alegre,gremio,Grêmio
+Grêmio Novorizontino SP,novorizontino,Novorizontino
+Guarani,guarani,Guarani
+Guarani SP,guarani,Guarani
+Internacional,internacional,Internacional
+SC Internacional,internacional,Internacional
+Ipatinga,ipatinga,Ipatinga
+Joinville,joinville,Joinville
+Juventude,juventude,Juventude
+EC Juventude,juventude,Juventude
+Juventude RS,juventude,Juventude
+Nautico,nautico,Náutico
+Náutico PE,nautico,Náutico
+Palmeiras,palmeiras,Palmeiras
+SE Palmeiras,palmeiras,Palmeiras
+Parana,parana,Paraná
+Paraná Clube,parana,Paraná
+Paysandu,paysandu,Paysandu
+Paysandu PA,paysandu,Paysandu
+Ponte Preta,ponte_preta,Ponte Preta
+Portuguesa,portuguesa,Portuguesa
+Santa Cruz,santa_cruz,Santa Cruz
+Santo Andre,santo_andre,Santo André
+Santos,santos,Santos
+Santos FC,santos,Santos
+Sao Caetano,sao_caetano,São Caetano
+Sao Paulo,sao_paulo,São Paulo
+São Paulo FC,sao_paulo,São Paulo
+Sport,sport,Sport Recife
+Sport Recife PE,sport,Sport Recife
+SC Recife,sport,Sport Recife
+Vasco,vasco,Vasco da Gama
+Vasco da Gama RJ,vasco,Vasco da Gama
+CR Vasco da Gama,vasco,Vasco da Gama
+Vitoria,vitoria,Vitória
+Vitória BA,vitoria,Vitória
+EC Vitória,vitoria,Vitória
+Clube do Remo,remo,Remo
+Remo PA,remo,Remo
+Mirassol FC,mirassol,Mirassol
+Mirassol SP,mirassol,Mirassol
+ABC RN,abc,ABC
+Amazonas FC AM,amazonas,Amazonas
+Boa Esporte MG,boa_esporte,Boa Esporte
+Brasil de Pelotas RS,brasil_pelotas,Brasil de Pelotas
+Brusque SC,brusque,Brusque
+CR Brasil AL,crb,CRB
+Confiança SE,confianca,Confiança
+Ferroviária SP,ferroviaria,Ferroviária
+Ituano SP,ituano,Ituano
+Londrina PR,londrina,Londrina
+Oeste SP,oeste,Oeste
+Operário Ferroviário PR,operario,Operário-PR
+Sampaio Corrêa MA,sampaio_correa,Sampaio Corrêa
+São Bento SP,sao_bento,São Bento
+Tombense MG,tombense,Tombense
+Vila Nova GO,vila_nova,Vila Nova
+Volta Redonda RJ,volta_redonda,Volta Redonda

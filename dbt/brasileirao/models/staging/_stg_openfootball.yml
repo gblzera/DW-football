@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_openfootball
+    description: "Uma linha por partida disputada (Série A e B) do openfootball."
+    columns:
+      - name: temporada
+        data_tests:
+          - not_null
+      - name: divisao
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['A', 'B']
+      - name: resultado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['mandante', 'visitante', 'empate']

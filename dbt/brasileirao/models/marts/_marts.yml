@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_time
+    description: "Um clube canônico por linha (variações de nome reconciliadas)."
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+      - name: nome
+        data_tests:
+          - not_null
+
+  - name: dim_temporada
+    description: "Uma edição (ano + divisão) por linha."
+    columns:
+      - name: temporada_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fato_partida
+    description: "Uma partida disputada por linha; grão = partida."
+    columns:
+      - name: partida_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: mandante_id
+        description: "FK -> dim_time. not_null garante que todo nome cru foi reconciliado."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: visitante_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: temporada_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_temporada')
+                field: temporada_id
+      - name: divisao
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['A', 'B']
+      - name: resultado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['mandante', 'visitante', 'empate']

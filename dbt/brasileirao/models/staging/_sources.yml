@@ -9,3 +9,7 @@ sources:
         description: >
           Partidas do Brasileirão Série A (2003+). Fonte: dataset
           adaoduque/Brasileirao_Dataset. Carregado como texto puro; tipagem no staging.
+      - name: openfootball_partidas
+        description: >
+          Partidas da Série A (2018–2026) e Série B (2018–2025). Fonte:
+          openfootball/south-america (Football.TXT), parseado na ingestão.

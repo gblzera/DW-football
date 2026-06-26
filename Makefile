@@ -10,8 +10,9 @@ setup:          ## cria a venv e instala dependências
 	$(PY) -m pip install --upgrade pip
 	$(PY) -m pip install -r requirements.txt
 
-ingest:         ## baixa o dataset e aterrissa em raw.partidas
+ingest:         ## baixa as fontes e aterrissa nas tabelas raw
 	$(PY) ingestion/ingest_adaoduque.py
+	$(PY) ingestion/ingest_openfootball.py
 
 build:          ## roda os modelos dbt + testes
 	$(DBT) build $(DBT_ARGS)

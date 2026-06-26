@@ -29,6 +29,11 @@ docs:           ## gera a documentação estática do dbt (catálogo + lineage)
 docs-serve:     ## serve a documentação do dbt localmente
 	$(DBT) docs serve $(DBT_ARGS)
 
+viz:            ## exporta os dados e serve a visualização 3D em http://localhost:8000
+	$(PY) viz/export_3d.py
+	@echo ">> abra http://localhost:8000  (Ctrl+C para parar)"
+	cd viz && python3 -m http.server 8000
+
 all: ingest build query
 
 clean:          ## apaga o warehouse e os artefatos do dbt

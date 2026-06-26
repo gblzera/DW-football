@@ -38,6 +38,7 @@ make build     # seed + modelos dbt + testes
 make query     # demo: trajetória do Grêmio sobre o modelo estrela
 make dash      # abre o dashboard Streamlit
 make docs      # gera a documentação estática do dbt (catálogo + lineage)
+make viz       # exporta os dados e serve a visualização 3D (Three.js) em localhost:8000
 ```
 
 ## Orquestração, docs e CI
@@ -91,4 +92,4 @@ Esquema estrela, grão = uma partida disputada:
 - **M1 — Backfill + estrela** ✅ openfootball (Série A+B, 2018–2026), modelo estrela (`dim_time`, `dim_temporada`, `fato_partida`), seed de reconciliação de IDs, fix da temporada. 12.048 partidas, 66 clubes, 32 testes verdes.
 - **M2 — Camada analítica** ✅ `mart_classificacao` (window functions) + `mart_desempenho_gremio` + dashboard Streamlit (`make dash`). Resultados conferidos contra a história real (campeões, acessos, rebaixamentos).
 - **M3 — Orquestração + docs + CI** ✅ (local) DAG do Airflow (`ingest → dbt build`), `dbt docs` estáticas e workflows de CI/Pages prontos em `.github/workflows/`. Falta só conectar um repositório no GitHub para CI e Pages rodarem.
-- **M4** — opcional: xG via FBref **ou** visualização 3D (Three.js).
+- **M4 — Visualização 3D** ✅ trajetória do Grêmio (posição × rodada × temporada) como escultura 3D em Three.js (`make viz`), lendo o `mart_classificacao`. Série A em teal, a Série B de 2022 em âmbar, esferas finais coloridas pelo destino (top 6 / meio / rebaixamento).

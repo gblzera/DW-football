@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grêmio — trajetória 3D | Brasileirão DW</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #0a0e14; font-family: -apple-system, system-ui, sans-serif; }
+  #c { display: block; width: 100vw; height: 100vh; }
+  .ui { position: fixed; color: #cfe3df; pointer-events: none; text-shadow: 0 1px 4px #000; }
+  #titulo { top: 18px; left: 20px; }
+  #titulo h1 { font-size: 20px; font-weight: 600; color: #eaf3ef; }
+  #titulo p { font-size: 13px; color: #8fb2aa; margin-top: 3px; }
+  #legenda { bottom: 18px; left: 20px; font-size: 13px; line-height: 1.8; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+  #dica { bottom: 18px; right: 20px; font-size: 12px; color: #6f8a84; text-align: right; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="titulo" class="ui">
+  <h1>Grêmio — trajetória no Brasileirão</h1>
+  <p>posição na tabela × rodada × temporada · 2003–2026</p>
+</div>
+<div id="legenda" class="ui">
+  <div><span class="sw" style="background:#1d9e75"></span>Série A</div>
+  <div><span class="sw" style="background:#ef9f27"></span>Série B (2022)</div>
+  <div style="margin-top:6px;color:#9fb8b2">esfera final: <span class="sw" style="background:#97c459"></span>top 6 · <span class="sw" style="background:#fac775"></span>meio · <span class="sw" style="background:#e24b4a"></span>zona de rebaixamento</div>
+</div>
+<div id="dica" class="ui">arraste para girar · scroll para zoom<br/>topo = 1º lugar · base = último</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const SPAN_X = 70, SPAN_Y = 34, DZ = 5.5, MAX_JOGO = 38;
+const COR_A = 0x1d9e75, COR_B = 0xef9f27;
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0e14);
+scene.fog = new THREE.Fog(0x0a0e14, 140, 320);
+
+const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 2000);
+camera.position.set(78, 52, 116);
+
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.55;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const luz = new THREE.DirectionalLight(0xffffff, 0.65);
+luz.position.set(60, 90, 70);
+scene.add(luz);
+
+function rotulo(texto, pos, cor) {
+  const cv = document.createElement('canvas');
+  cv.width = 256; cv.height = 64;
+  const ctx = cv.getContext('2d');
+  ctx.font = '600 34px -apple-system, sans-serif';
+  ctx.fillStyle = cor; ctx.textBaseline = 'middle';
+  ctx.fillText(texto, 6, 34);
+  const tex = new THREE.CanvasTexture(cv);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.position.copy(pos); sp.scale.set(11, 2.75, 1);
+  return sp;
+}
+
+function build(d) {
+  const seasons = d.temporadas;
+  const z0 = -(seasons.length - 1) * DZ / 2;
+  const grupo = new THREE.Group();
+
+  // planos de referência: campeão (topo) e último (base)
+  [[SPAN_Y, 0x1d9e75, '1º'], [0, 0x444441, 'último']].forEach(([y, cor]) => {
+    const g = new THREE.PlaneGeometry(SPAN_X + 16, (seasons.length) * DZ + 6);
+    const m = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.06, side: THREE.DoubleSide });
+    const p = new THREE.Mesh(g, m);
+    p.rotation.x = -Math.PI / 2; p.position.set(0, y, 0);
+    grupo.add(p);
+  });
+
+  seasons.forEach((s, i) => {
+    const z = z0 + i * DZ;
+    const cor = s.divisao === 'A' ? COR_A : COR_B;
+    const pts = s.trajetoria.map(([jogo, pos]) => {
+      const x = (jogo - 1) / (MAX_JOGO - 1) * SPAN_X - SPAN_X / 2;
+      const yNorm = s.tamanho_liga > 1 ? 1 - (pos - 1) / (s.tamanho_liga - 1) : 0.5;
+      return new THREE.Vector3(x, yNorm * SPAN_Y, z);
+    });
+    if (pts.length < 2) return;
+
+    const curva = new THREE.CatmullRomCurve3(pts);
+    const tubo = new THREE.TubeGeometry(curva, pts.length * 4, 0.32, 8, false);
+    const mat = new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: 0.28, roughness: 0.5, metalness: 0.1 });
+    grupo.add(new THREE.Mesh(tubo, mat));
+
+    // esfera no fim, colorida pelo destino
+    const zonaReb = s.tamanho_liga - 3;
+    let corFim = 0xfac775;
+    if (s.pos_final <= 6) corFim = 0x97c459;
+    if (s.pos_final >= zonaReb) corFim = 0xe24b4a;
+    const esfera = new THREE.Mesh(
+      new THREE.SphereGeometry(0.95, 18, 18),
+      new THREE.MeshStandardMaterial({ color: corFim, emissive: corFim, emissiveIntensity: 0.45 })
+    );
+    esfera.position.copy(pts[pts.length - 1]);
+    grupo.add(esfera);
+
+    // rótulo do ano no início da linha
+    const corTxt = s.divisao === 'B' ? '#f0c089' : '#9fe1cb';
+    grupo.add(rotulo(`${s.temporada}`, new THREE.Vector3(-SPAN_X / 2 - 9, pts[0].y, z), corTxt));
+  });
+
+  scene.add(grupo);
+}
+
+fetch('data/gremio_trajetoria.json')
+  .then(r => r.json())
+  .then(build)
+  .catch(e => {
+    document.getElementById('titulo').innerHTML =
+      '<h1 style="color:#e24b4a">Erro ao carregar os dados</h1>' +
+      '<p>rode <code>make viz</code> a partir da raiz do projeto (precisa de servidor http)</p>';
+    console.error(e);
+  });
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function loop() {
+  requestAnimationFrame(loop);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

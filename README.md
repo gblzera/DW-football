@@ -36,6 +36,7 @@ make setup     # cria a venv e instala duckdb + dbt-duckdb
 make ingest    # baixa as fontes (adaoduque + openfootball) e carrega o schema raw
 make build     # seed + modelos dbt + testes
 make query     # demo: trajetória do Grêmio sobre o modelo estrela
+make dash      # abre o dashboard Streamlit
 ```
 
 ## Modelo dimensional (marts)
@@ -46,6 +47,8 @@ Esquema estrela, grão = uma partida disputada:
 - `dim_time` — um clube canônico por linha; variações de nome reconciliadas via
   `seeds/seed_team_mapping.csv` (122 mapeamentos)
 - `dim_temporada` — uma edição (ano + divisão) por linha
+- `mart_classificacao` — classificação acumulada após cada jogo (window functions)
+- `mart_desempenho_gremio` — resumo do Grêmio por temporada (aproveitamento, posição final)
 
 ## Decisões e limitações conhecidas
 
@@ -74,6 +77,6 @@ Esquema estrela, grão = uma partida disputada:
 
 - **M0 — Fundação** ✅ repo + DuckDB + dbt + ingestão da adaoduque + `stg_partidas` com testes.
 - **M1 — Backfill + estrela** ✅ openfootball (Série A+B, 2018–2026), modelo estrela (`dim_time`, `dim_temporada`, `fato_partida`), seed de reconciliação de IDs, fix da temporada. 12.048 partidas, 66 clubes, 32 testes verdes.
-- **M2** — camada analítica (classificação por rodada, desempenho do Grêmio) + dashboard.
+- **M2 — Camada analítica** ✅ `mart_classificacao` (window functions) + `mart_desempenho_gremio` + dashboard Streamlit (`make dash`). Resultados conferidos contra a história real (campeões, acessos, rebaixamentos).
 - **M3** — Airflow agendando `ingest → build → test`, `dbt docs` no GitHub Pages, CI.
 - **M4** — opcional: xG via FBref **ou** visualização 3D (Three.js).

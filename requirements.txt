@@ -2,3 +2,5 @@
 # DuckDB embarcado + dbt para a transformação. dlt entra no M1 para a ingestão das APIs.
 duckdb>=1.1,<2.0
 dbt-duckdb>=1.8,<1.10
+# M2 — dashboard (puxa pandas junto)
+streamlit>=1.49

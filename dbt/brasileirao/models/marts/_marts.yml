@@ -59,3 +59,29 @@ models:
           - accepted_values:
               arguments:
                 values: ['mandante', 'visitante', 'empate']
+
+  - name: mart_classificacao
+    description: "Classificação acumulada após cada rodada; grão = (temporada, divisão, rodada, time)."
+    columns:
+      - name: classificacao_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: posicao
+        data_tests:
+          - not_null
+
+  - name: mart_desempenho_gremio
+    description: "Resumo do Grêmio por temporada (aproveitamento, saldo, posição final)."
+    columns:
+      - name: temporada
+        data_tests:
+          - unique
+          - not_null

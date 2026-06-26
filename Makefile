@@ -20,6 +20,9 @@ build:          ## roda os modelos dbt + testes
 query:          ## consulta de exemplo: jogos do Grêmio por temporada
 	$(PY) ingestion/query_gremio.py
 
+dash:           ## abre o dashboard Streamlit
+	.venv/bin/streamlit run app/dashboard.py
+
 all: ingest build query
 
 clean:          ## apaga o warehouse e os artefatos do dbt

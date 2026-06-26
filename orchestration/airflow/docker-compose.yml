@@ -1,0 +1,24 @@
+# Airflow local em um único contêiner (modo standalone, metadados em SQLite).
+# Suficiente para desenvolvimento/portfólio — não é uma topologia de produção.
+#
+#   cd orchestration/airflow
+#   echo "AIRFLOW_UID=$(id -u)" > .env      # para o dbt poder escrever no projeto montado
+#   docker compose up --build               # UI em http://localhost:8080 (admin/admin)
+
+services:
+  airflow:
+    build: .
+    image: brasileirao-airflow
+    # roda como o usuário do host para escrever em warehouse/ e target/ (montados)
+    user: "${AIRFLOW_UID:-50000}:0"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../../:/opt/airflow/project       # a raiz do projeto, montada no contêiner
+    ports:
+      - "8080:8080"
+    command: standalone

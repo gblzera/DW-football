@@ -23,6 +23,12 @@ query:          ## consulta de exemplo: jogos do Grêmio por temporada
 dash:           ## abre o dashboard Streamlit
 	.venv/bin/streamlit run app/dashboard.py
 
+docs:           ## gera a documentação estática do dbt (catálogo + lineage)
+	$(DBT) docs generate --static $(DBT_ARGS)
+
+docs-serve:     ## serve a documentação do dbt localmente
+	$(DBT) docs serve $(DBT_ARGS)
+
 all: ingest build query
 
 clean:          ## apaga o warehouse e os artefatos do dbt

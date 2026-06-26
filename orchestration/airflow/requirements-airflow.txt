@@ -1,0 +1,4 @@
+# Dependências do projeto instaladas DENTRO da imagem do Airflow
+# (mesmas versões do requirements.txt da raiz, sem o streamlit).
+duckdb>=1.1,<2.0
+dbt-duckdb>=1.8,<1.10

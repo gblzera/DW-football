@@ -15,5 +15,9 @@ dbt/brasileirao/dbt_packages/
 dbt/brasileirao/logs/
 **/__pycache__/
 
+# CI / GitHub Pages
+_site/
+orchestration/airflow/.env
+
 # macOS
 .DS_Store
